@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMTP 國考線上擬真測驗系統 - CH07 緊急醫療救護派遣系統</title>
+    <meta name="description" content="本網頁提供高級救護技術員（EMTP）甄試筆試第7章「緊急醫療救護派遣系統」之30題擬真選擇題測驗。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fafafa;
+            --primary: #0f172a; /* slate-900 */
+            --primary-hover: #1e293b; /* slate-800 */
+            --accent: #0f172a;
+            --success: #10b981; /* emerald-500 */
+            --error: #ef4444; /* red-500 */
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0; /* slate-200 */
+            --text-main: #0f172a; /* slate-900 */
+            --text-muted: #64748b; /* slate-500 */
+            --font-outfit: 'Outfit', 'Noto Sans TC', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+            --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Reset & Base styling */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            padding-bottom: 3rem;
+        }
+
+        /* App Layout Container */
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 2rem 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Header styling */
+        header {
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-bottom: 0.5rem;
+        }
+
+        header h1 {
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            font-size: 2rem;
+            letter-spacing: -0.5px;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* Minimalist Card base */
+        .glass-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02), 0 8px 24px rgba(0, 0, 0, 0.03);
+            transition: var(--transition);
+        }
+
+        /* Welcome screen styling */
+        #welcome-screen {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .features-list {
+            text-align: left;
+            margin: 1rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            color: var(--text-main);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .features-list li {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .features-list li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        /* Buttons styling */
+        .btn {
+            cursor: pointer;
+            border: none;
+            outline: none;
+            font-family: var(--font-outfit);
+            font-weight: 600;
+            border-radius: 8px;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 280px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #ffffff;
+            border: 1px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            border-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:disabled {
+            background: #cbd5e1;
+            border-color: #cbd5e1;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background: #ffffff;
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            transform: translateY(-1px);
+        }
+
+        /* Quiz Panel Grid */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .progress-indicator {
+            font-family: var(--font-outfit);
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .score-indicator {
+            font-family: var(--font-outfit);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Progress Bar wrapper */
+        .progress-bar-container {
+            width: 100%;
+            height: 6px;
+            background: #f1f5f9;
+            border-radius: 99px;
+            margin-bottom: 2rem;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--primary);
+            width: 0%;
+            border-radius: 99px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Question style */
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 500;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-main);
+            white-space: pre-wrap;
+        }
+
+        /* Options grid */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .option-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem 1.25rem;
+            text-align: left;
+            font-size: 1.1rem;
+            font-weight: bold;
+            line-height: 1.5;
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            transition: var(--transition);
+            width: 100%;
+            color: var(--text-main);
+        }
+
+        .option-card:hover {
+            background: #f8fafc;
+            border-color: #cbd5e1;
+            transform: translateX(2px);
+        }
+
+        .option-card.selected {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.1);
+        }
+
+        .option-card.correct {
+            border-color: var(--success) !important;
+            color: #065f46 !important;
+            font-weight: 500;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.15) !important;
+        }
+
+        .option-card.incorrect {
+            border-color: var(--error) !important;
+            color: #991b1b !important;
+            font-weight: 500;
+            box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.15) !important;
+        }
+
+        .option-prefix {
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 1.5rem;
+        }
+
+        .option-card.selected .option-prefix {
+            color: var(--primary);
+        }
+
+        .option-card.correct .option-prefix {
+            color: var(--success) !important;
+        }
+
+        .option-card.incorrect .option-prefix {
+            color: var(--error) !important;
+        }
+
+        /* Action Buttons Area */
+        .action-area {
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        /* Explanation box styling */
+        .explanation-box {
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.25rem;
+            margin-top: 1.5rem;
+            display: none;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .explanation-title {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .explanation-text {
+            font-size: 0.92rem;
+            color: #334155;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .technique-tag {
+            display: inline-block;
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            font-size: 0.82rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            margin-top: 0.5rem;
+            font-weight: 500;
+        }
+
+        /* Result View */
+        .results-summary {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(var(--primary) 0%, #f1f5f9 0%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 0.5rem;
+        }
+
+        .score-circle::before {
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: #ffffff;
+        }
+
+        .score-value {
+            position: relative;
+            font-family: var(--font-outfit);
+            font-weight: 700;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        .results-details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            width: 100%;
+            max-width: 400px;
+            margin: 1rem 0;
+        }
+
+        .stat-card {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-outfit);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-num.correct { color: var(--success); }
+        .stat-num.incorrect { color: var(--error); }
+
+        .stat-lbl {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 0.25rem;
+        }
+
+        /* Review list styling */
+        .review-panel {
+            width: 100%;
+            margin-top: 1.5rem;
+            text-align: left;
+        }
+
+        .review-item {
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.5rem 0;
+        }
+
+        .review-item:last-child {
+            border-bottom: none;
+        }
+
+        .review-q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .review-status-badge {
+            font-size: 0.75rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .review-status-badge.correct {
+            background: rgba(16, 185, 129, 0.1);
+            color: #065f46;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .review-status-badge.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            color: #991b1b;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        /* Hide elements helper */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 600px) {
+            .app-container {
+                padding: 1rem 0.5rem;
+            }
+            .glass-card {
+                padding: 1.25rem;
+            }
+            header h1 {
+                font-size: 1.55rem;
+            }
+            .action-area {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                max-width: 100%;
+            }
+        }
+        /* Dashboard & Modal Cards */
+        .dashboard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .quiz-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 12px; padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; transition: var(--transition); }
+        .quiz-card:hover { border-color: var(--primary); box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05); }
+        .quiz-card-title { font-weight: 600; font-size: 1.1rem; line-height: 1.4; display: flex; align-items: center; justify-content: space-between; gap: 1rem; word-break: break-all; }
+        .quiz-card-meta { font-size: 0.9rem; color: var(--text-muted); }
+        .quiz-card-actions { margin-top: auto; display: flex; gap: 0.5rem; }
+        .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
+        .btn-outline { background: transparent; color: var(--text-main); border: 1px solid var(--border-color); }
+        .btn-outline:hover { border-color: var(--primary); background: var(--bg-color); }
+        .btn-danger { color: var(--error); border-color: #fecaca; background: #fef2f2; }
+        .btn-danger:hover { background: #fee2e2; border-color: var(--error); }
+        .input-field { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border-color); border-radius: 8px; font-size: 1rem; font-family: var(--font-inter); outline: none; transition: var(--transition); background: var(--card-bg); color: var(--text-main); margin-bottom: 1rem;}
+        .input-field:focus { border-color: var(--primary); }
+        textarea.input-field { resize: vertical; min-height: 250px; font-family: monospace; font-size: 0.9rem; line-height: 1.5; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; z-index: 1000; padding: 1rem; backdrop-filter: blur(2px); }
+        .modal-content { background: var(--card-bg); padding: 2rem; border-radius: 12px; max-width: 700px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1); border: 1px solid var(--border-color); }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <header>
+            <h1>EMTP 國考線上擬真測驗系統</h1>
+            <p id="header-subtitle">題庫與考卷列表</p>
+        </header>
+
+        <!-- DASHBOARD SCREEN -->
+        <div id="dashboard-screen" class="fade-in" style="width: 100%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h2 style="font-family: var(--font-outfit); font-weight:600; font-size:1.4rem;">我的考卷</h2>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="file" id="import-json-file" accept=".json" style="display: none;" onchange="importDataFromJson(event)">
+                    <button class="btn btn-outline btn-sm" style="border-color: var(--border-color);" onclick="document.getElementById('import-json-file').click()" title="匯入並覆蓋 JSON">📂 匯入</button>
+                    <button class="btn btn-outline btn-sm" style="border-color: var(--border-color);" onclick="exportDataToJson()" title="匯出 JSON">💾 匯出</button>
+                    <button class="btn btn-outline btn-sm btn-danger" onclick="deleteSelectedQuizzes()" title="刪除選取的考卷">🗑️ 批量刪除</button>
+                    <button class="btn btn-primary btn-sm" onclick="showCreateModal()">+ 新增考卷</button>
+                    <button class="btn btn-secondary btn-sm" style="padding: 0.3rem 0.6rem; font-size: 1.1rem;" onclick="showSettingsModal()" title="雲端同步設定">⚙️</button>
+                </div>
+            </div>
+            <div id="dashboard-grid" class="dashboard-grid">
+                <!-- Cards dynamically injected -->
+            </div>
+        </div>
+
+        <!-- CREATE MODAL -->
+        <div id="create-modal" class="modal-overlay hidden">
+            <div class="modal-content fade-in">
+                <h2 style="margin-bottom: 1rem; font-family: var(--font-outfit); font-weight:600; font-size:1.3rem;">新增考卷</h2>
+                <input type="text" id="new-quiz-title" class="input-field" placeholder="考卷名稱 (例如：CH36 神經系統急症)">
+                <textarea id="new-quiz-raw" class="input-field" placeholder="請將生成的題目文字貼在此處..."></textarea>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="btn btn-secondary" onclick="hideCreateModal()">取消</button>
+                    <button class="btn btn-primary" onclick="parseAndSaveQuiz()">解析並儲存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RENAME MODAL -->
+        <div id="rename-modal" class="modal-overlay hidden">
+            <div class="modal-content fade-in" style="max-width: 400px;">
+                <h2 style="margin-bottom: 1rem; font-family: var(--font-outfit); font-weight:600; font-size:1.3rem;">重新命名</h2>
+                <input type="text" id="rename-quiz-title" class="input-field">
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button class="btn btn-secondary" onclick="hideRenameModal()">取消</button>
+                    <button class="btn btn-primary" onclick="saveRename()">儲存</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- SETTINGS MODAL -->
+        <div id="settings-modal" class="modal-overlay hidden">
+            <div class="modal-content fade-in" style="max-width: 500px;">
+                <h2 style="margin-bottom: 1rem; font-family: var(--font-outfit); font-weight:600; font-size:1.3rem;">雲端同步設定 (JSONBin)</h2>
+                <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:1rem; line-height:1.5;">請輸入您的 JSONBin API 金鑰與 Bin ID。設定完成後即可手動備份或還原題庫資料與作答紀錄。</p>
+                
+                <label style="font-size:0.9rem; font-weight:bold; margin-bottom:0.25rem; display:block;">X-Master-Key (API Key)</label>
+                <input type="text" id="jsonbin-api-key" class="input-field" placeholder="輸入 API 金鑰">
+                
+                <label style="font-size:0.9rem; font-weight:bold; margin-bottom:0.25rem; display:block;">Bin ID</label>
+                <input type="text" id="jsonbin-bin-id" class="input-field" placeholder="輸入 Bin ID">
+                
+                <div style="display: flex; gap: 1rem; justify-content: space-between; margin-top: 1.5rem; flex-wrap: wrap;">
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-outline btn-sm" onclick="syncFromCloud(event)">📥 從雲端還原</button>
+                        <button class="btn btn-outline btn-sm" onclick="syncToCloud(event)">📤 備份至雲端</button>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-secondary btn-sm" onclick="hideSettingsModal()">關閉</button>
+                        <button class="btn btn-primary btn-sm" onclick="saveSettings()">儲存設定</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ SCREEN -->
+        <div id="quiz-title-area" class="hidden" style="width: 100%; text-align: left; margin-bottom: 0.5rem;">
+            <div id="quiz-title-display" style="font-family: 'Noto Sans TC', sans-serif; font-weight: 900; font-size: 1.8rem; color: var(--text-main);"></div>
+            <div id="quiz-time-display" style="font-size: 0.95rem; color: var(--text-muted); margin-top: 0.3rem;"></div>
+        </div>
+        <div id="quiz-screen" class="glass-card hidden">
+            <div style="margin-bottom: 1rem;">
+                <button class="btn btn-outline btn-sm" onclick="renderDashboard()" style="padding: 0.3rem 0.8rem; font-size: 0.85rem;">← 返回主頁</button>
+            </div>
+            <div class="quiz-header">
+                <span class="progress-indicator" id="progress-text">第 1 題 / 共 30 題</span>
+                <span class="score-indicator" id="score-text">正確率: --</span>
+            </div>
+
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+
+            <div id="question-container" class="fade-in">
+                <!-- Question and options will be dynamically injected here -->
+            </div>
+
+            <div class="action-area">
+                <button class="btn btn-secondary hidden" id="prev-btn" onclick="prevQuestion()" style="margin-right: auto;">上一題</button>
+                <button class="btn btn-secondary hidden" id="explain-btn" onclick="toggleExplanation()">查看解析</button>
+                <button class="btn btn-primary" id="next-btn" onclick="submitOrNext()">送出答案</button>
+            </div>
+
+            <div class="explanation-box" id="explanation-box">
+                <div class="explanation-title" id="explanation-title">
+                    <span style="font-size: 1.1rem;">💡</span>
+                    <span>解析與解題思維</span>
+                </div>
+                <div class="explanation-text" id="explanation-text"></div>
+                <div class="technique-tag" id="technique-tag"></div>
+            </div>
+        </div>
+
+        <!-- RESULTS SCREEN -->
+        <div id="results-screen" class="glass-card hidden">
+            <div class="results-summary">
+                <h2 style="font-family: var(--font-outfit); font-weight:600; font-size:1.5rem; margin-bottom: 0.5rem;">測驗完成！</h2>
+                
+                <div class="score-circle" id="score-circle">
+                    <div class="score-value">
+                        <span id="result-score">0%</span>
+                        <span class="score-label">測驗分數</span>
+                    </div>
+                </div>
+
+                <h3 id="score-commentary" style="font-size: 1.1rem; color: var(--primary);"></h3>
+
+                <div class="results-details-grid">
+                    <div class="stat-card">
+                        <div class="stat-num correct" id="result-correct">0</div>
+                        <div class="stat-lbl">答對題數</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-num incorrect" id="result-incorrect">0</div>
+                        <div class="stat-lbl">答錯題數</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:1rem; width:100%; max-width:500px; justify-content:center; margin-top:0.5rem; flex-wrap: wrap;">
+                    <button class="btn btn-secondary" onclick="renderDashboard()">返回首頁</button>
+                    <button class="btn btn-secondary" onclick="restartQuiz()">重新測驗</button>
+                    <button class="btn btn-primary" onclick="showReview()">檢視考題解析</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REVIEW SCREEN -->
+        <div id="review-screen" class="glass-card hidden">
+            <div class="quiz-header" style="border-bottom:none; margin-bottom: 0.5rem;">
+                <h2 style="font-family: var(--font-outfit); font-weight:600; font-size:1.4rem;">所有考題詳細解析與檢討</h2>
+                <button class="btn btn-secondary" style="padding:0.4rem 1rem; width:auto; font-size:0.85rem;" onclick="showResultsHome()">返回結果</button>
+            </div>
+            
+            <div class="review-panel" id="review-panel">
+                <!-- Review items will be dynamically injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Quiz Logic and Data -->
+    <script>
+        const quizData = [
+            {
+                id: 1,
+                question: "在到院前緊急醫療救護系統中，派遣員（EMD）是民眾求救時接觸的第一道窗口。有關派遣員所扮演的角色與核心任務，下列敘述何者最正確？",
+                options: [
+                    "主要職責僅為記錄報案地址並派車，無須對報案者提供任何線上指導",
+                    "視同為以通訊設備抵達現場的第一反應員，負責執行電話檢傷與派遣",
+                    "必須具備與外傷技術員相同的急救操作能力，不需具備專業醫學知識",
+                    "僅在重大災難或大量傷患事件發生時，才需要啟動醫療優先派遣系統"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（比對派遣員與外勤技術員的角色定義與專業要求）",
+                explanations: {
+                    A: "錯誤。派遣員的職責除調派資源外，亦有義務在救護車抵達前，線上指導報案者執行急救處置（如心肺復甦術或異物梗塞急救）。",
+                    B: "正確。根據教科書第153頁，派遣員是「首個」以通訊設備抵達現場的第一反應員，其核心工作包括電話詢問、電話檢傷及派遣通訊。",
+                    C: "錯誤。派遣員雖然不需具備與外勤完全相同的操作技術（如插管），但仍需要具備日常工作中報案情境之相關疾病、外傷等醫學知識。或是如美國 NAEMSP 在 1989 年所發表的聲明。",
+                    D: "錯誤。醫療優先派遣系統（MPDS）旨在指引派遣員處理每天「重複且可預期」的報案電話，以實施標準化評估，而非僅用於重大災難。"
+                }
+            },
+            {
+                id: 2,
+                question: "國際緊急派遣協會（IAED）根據報案電話的輕重緩急將派遣模式分為六個等級。關於這些派遣等級與對應處置，下列敘述何者最正確？",
+                options: [
+                    "派遣等級 A（Alpha）屬於最危急案件，應派遣高級救護隊儘速前往",
+                    "派遣等級 C（Charlie）屬於不急但嚴重的案件，建議派遣高級救護隊",
+                    "派遣等級 D（Delta）屬於緊急但不嚴重的案件，建議派遣初級救護隊",
+                    "派遣等級 O（Omega）屬於緊急且嚴重的特殊案件，建議啟動多重派遣"
+                ],
+                answer: "B",
+                technique: "鑑別診斷對照法（對照各派遣等級 Alpha 至 Omega 的臨床嚴重度與派遣資源）",
+                explanations: {
+                    A: "錯誤。A（Alpha）等級為不急也不嚴重的案件，指引建議僅需派遣初級救護（BLS）人員前往即可。",
+                    B: "正確。根據教科書第158頁與圖7-2，C（Charlie）等級代表不急但是嚴重的案件，指引建議派遣高級救護技術員（ALS）前往。",
+                    C: "錯誤。D（Delta）等級屬於「又急又嚴重」的案件，指引建議應立即派遣高級救護技術員（ALS）前往。",
+                    D: "錯誤。O（Omega）等級為「非緊急」醫療案件，建議轉介至其他合適單位（如復康巴士或諮詢專線），而非啟動多重派遣。"
+                }
+            },
+            {
+                id: 3,
+                question: "緊急醫療救護中，派遣員常需面對情緒激動的報案者。關於利用 ECCS 量表評估報案者配合度與情緒狀態，下列敘述何者最正確？",
+                options: [
+                    "量表共分為十個等級，分數越高代表報案者的情緒反應越冷靜配合",
+                    "非心跳停止案件的平均得分為五分，代表報案者多呈現歇斯底里",
+                    "心跳停止案件的平均得分約二點一分，顯示報案者比預期冷靜配合",
+                    "派遣員在決定派遣模式時，應完全依據報案者的情緒反應來作判定"
+                ],
+                answer: "C",
+                technique: "生理機轉推導（解讀 ECCS 情緒量表的臨床數值意義與決策關聯）",
+                explanations: {
+                    A: "錯誤。情緒內容及配合度量表（ECCS）共分為「五分」（無法控制/歇斯底里）到「一分」（正常對話），分數越高代表越激動。",
+                    B: "錯誤。根據統計，非 OHCA 案件報案者的 ECCS 平均得分僅為 1.4 分，代表大多數普通求救者能維持冷靜溝通。",
+                    C: "正確。根據教科書第154頁，OHCA 案件的 ECCS 平均得分僅為 2.1 分（介於略焦慮與激動合作之間），證實大多數報案者實際表現比想像中更冷靜配合。",
+                    D: "錯誤。派遣員在決定派遣模式時，應根據電話詢問所得的「客觀病情與生命跡象」來做客觀評估，而不應受報案者的情緒反應左右。"
+                }
+            },
+            {
+                id: 4,
+                question: "派遣員引導線上心肺復甦術（DA-CPR）能有效提升患者存活率。在辨識（Recognition）階段，派遣員必須詢問的兩個關鍵問題為何？",
+                options: [
+                    "病人目前大概幾歲？以及病人是否有心臟病史？",
+                    "病人是否還有心跳？以及病人的口鼻是否有異物？",
+                    "病人的意識是否清醒？以及病人的呼吸是否正常？",
+                    "病人的身分是否明確？以及病人是否簽署不急救？"
+                ],
+                answer: "C",
+                technique: "否定句細節比對（核對 DA-CPR 第一階段核心辨識問題的項目）",
+                explanations: {
+                    A: "錯誤。年齡與心臟病史雖為次級詢問資訊，但並非決定是否立即啟動心肺復甦術指導的關鍵問題。",
+                    B: "錯誤。電話中一般民眾無法準確觸摸並判斷心跳，因此不問心跳；口鼻異物為排除噎到之用，非首要辨識問題。",
+                    C: "正確。根據教科書第151頁與第163頁，在 DA-CPR 的辨識階段，派遣員必須優先詢問「意識是否清醒」與「呼吸是否正常」這兩個關鍵問題，以快速判定是否為 OHCA。",
+                    D: "錯誤。病患身分與有無簽署 DNR 意願並非初期用來迅速辨識病患是否處於心跳停止狀態的臨床核心詢問。"
+                }
+            },
+            {
+                id: 5,
+                question: "為提升到院前心肺功能停止（OHCA）的辨識率，派遣員在詢問呼吸狀況時，下列哪一種問句在醫學實證上能顯著提高辨識敏感度？",
+                options: [
+                    "他現在還有沒有呼吸？",
+                    "他現在有沒有正常呼吸？",
+                    "他現在每分鐘呼吸幾次？",
+                    "他現在呼吸會不會很喘？"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（比對醫學實證中不同問句對瀕死式呼吸辨識的敏感度）",
+                explanations: {
+                    A: "錯誤。若問「有沒有呼吸」，民眾常將無效的「瀕死式呼吸（agonal breathing）」誤判為「有呼吸」，進而延誤啟動壓胸指導。",
+                    B: "正確。根據教科書第163頁，將問句從「有無呼吸」修改為「有無正常呼吸」，能有效協助民眾排除瀕死式氣喘，大幅提升電話中 OHCA 的辨識率。",
+                    C: "錯誤。要求一般報案者去精確數出每分鐘呼吸次數，在危急電話中非常耗時且容易因緊張而計數錯誤，不具實務效益。",
+                    D: "錯誤。問「會不會很喘」無法有效區分患者是普通氣喘還是已經瀕臨停止的無效喘息。"
+                }
+            },
+            {
+                id: 6,
+                question: "在電話線上指導民眾執行心肺復甦術（DA-CPR）時，為了讓緊張的施救者快速掌握壓胸要領，下列哪一項指導語最為適當？",
+                options: [
+                    "請對準乳頭連線中央，以每分鐘一百下至一百二十下的速率按壓",
+                    "請對準胸口中央位置，以每秒鐘按壓兩下且大聲數出來的速率按壓",
+                    "請對準劍突上方位置，以每秒鐘按壓三下且維持平穩的速率按壓",
+                    "請對準左側胸壁位置，以每分鐘八十下至一百下的速率持續按壓"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（比對線上指導與專業急救術語的轉換，以符合易懂性原則）",
+                explanations: {
+                    A: "錯誤。對沒有醫學背景的報案者而言，尋找「兩乳頭連線」或計數「每分鐘100~120下」不夠直覺且容易增加慌亂。",
+                    B: "正確。根據教科書第164頁，實證指出使用「胸口中央位置」與「每秒鐘兩下」（配合大聲數數）的描述，能讓施救者最快且最準確地跟上高品質壓胸的頻率。",
+                    C: "錯誤。劍突上方定位不夠直覺且容易導致按壓位置過低造成內臟受損；且「每秒鐘三下」速率過快，會導致心臟舒張充盈不足。",
+                    D: "錯誤。壓胸位置為胸骨中央，而非左側胸壁；「每分鐘80~100下」低於國際指引所要求之 100~120 下速率。"
+                }
+            },
+            {
+                id: 7,
+                question: "台北市自2023年推行到院前緊急救護線上指導「在宅病故」流程。關於派遣員接獲此類案件時的處置原則，下列敘述何者最正確？",
+                options: [
+                    "只要接獲家屬主訴病人在家死亡，應主動暗示或誘導家屬放棄急救",
+                    "當家屬主動提出放棄急救時，應先建議進行心肺復甦術並派救護車",
+                    "若家屬堅持不急救，派遣員可以直接掛斷電話並轉介給殯葬管理處",
+                    "只要家屬口頭拒絕急救，即可免派救護車並直接通知派出所警員"
+                ],
+                answer: "B",
+                technique: "生理機轉推導（遵循「在宅病故」線上指導第一優先原則與倫理責任）",
+                explanations: {
+                    A: "錯誤。根據教科書第166頁，派遣員在接獲主訴死亡的報案時，應首先依照常規建議進行 DA-CPR，「不得主動暗示或誘導」家屬放棄急救，以符合職業操守。",
+                    B: "正確。派遣員必須先建議家屬急救。若家屬主動且明確地表示要放棄急救，派遣員此時才能進入在宅病故的進一步篩檢評估，以防法律爭議。",
+                    C: "錯誤。若家屬主動放棄，應進入在宅病故的八大問題篩檢，符合者轉介行政相驗，不符合者仍須派車，絕不可直接掛斷電話或轉介殯葬業。",
+                    D: "錯誤。唯有家屬主動拒絕「且八項篩檢條件完全符合」時才可免派救護車；若條件不符，指揮中心仍必須派遣至少一台 BLS 救護車前往現場評估。"
+                }
+            },
+            {
+                id: 8,
+                question: "在執行「在宅病故」諮詢流程中，派遣員必須確認八項關鍵條件均符合才能轉介行政相驗。下列哪一項不屬於這八項評估條件？",
+                options: [
+                    "死亡地點必須是在家裡",
+                    "死者已無意識與呼吸徵象",
+                    "報案者為成年之在場家屬",
+                    "必須備有死者身分證正本"
+                ],
+                answer: "D",
+                technique: "否定句細節比對（核對台北市消防局在宅病故流程註解1之8項排除與必備條件）",
+                explanations: {
+                    A: "屬於評估條件。根據教科書第167頁圖7-5之「註解1」，死亡地點必須是在家裡，若在公共場所則不適用本流程。",
+                    B: "屬於評估條件。死者必須已無意識，且經由呼吸數數確認已無呼吸徵象。",
+                    C: "屬於評估條件。報案人必須為家屬，且須具備完全行為能力（如年滿18歲之成年人）。",
+                    D: "不屬於評估條件。指引要求家屬需備有「死者之慢性處方藥袋」，以佐證其有慢性病史，而非要求備妥身分證正本做為免派車之篩檢條件。"
+                }
+            },
+            {
+                id: 9,
+                question: "雲林縣消防局於2021年首創「派遣員線上團隊合作救命術（TTLS）」。關於此模式在救護車抵達現場後的運作，下列敘述何者正確？",
+                options: [
+                    "派遣員應繼續維持與報案者的通話，並引導家屬協助救護人員插管",
+                    "派遣員將電話轉給指揮中心護理師，由護理師在線上指導現場救護",
+                    "護理師應立即搭乘另一台救護車前往現場，協助執行高級生命支持",
+                    "現場救護人員應接聽電話，並在護理師口頭授權下直接開立管制藥"
+                ],
+                answer: "B",
+                technique: "生理機轉推導（解析 TTLS Resuscitation Responding 中派遣員與護理師的分工交接流程）",
+                explanations: {
+                    A: "錯誤。救護車到達後，派遣員會將通訊切換給指揮中心的「護理師」，由專業護理人員接手與外勤同仁對接，而非引導家屬插管。",
+                    B: "正確。根據教科書第166頁，當第一台 BLS 救護車到達現場後，派遣員會將通話轉接給指揮中心的護理師，由護理師負責引導病情交接、播放 METRONOME 壓胸節拍器等線上 Resuscitation 協調工作。",
+                    C: "錯誤。護理師是在「指揮中心線上（雲端）」給予支援、監控指引與協助記錄，並不實際出勤至現場。",
+                    D: "錯誤。護理師無醫師處方權，無法在線上口頭授權外勤開立或施用嗎啡等管制藥品；且外勤給藥必須依預立流程或直接聯絡醫療指導醫師授權。"
+                }
+            },
+            {
+                id: 10,
+                question: "在都市地區中，為縮短心跳停止（OHCA）病患獲得急救的空窗期，常啟動「連結派遣模式（PA）」。關於此模式的敘述，何者正確？",
+                options: [
+                    "同步派遣配備 AED 與救災人員的消防泵浦車，以及救護車前往現場",
+                    "派遣高級救護車與普通救護車，在前往醫院途中會合進行接駁處置",
+                    "派遣裝載有急救設備的直升機，與地面救護車同時前往偏遠災區",
+                    "指揮中心僅派遣消防泵浦車前往現場，確認為心跳停止後再派救護"
+                ],
+                answer: "A",
+                technique: "否定句細節比對（辨識消防泵浦車與救護車協同之 PA 派遣模式定義）",
+                explanations: {
+                    A: "正確。根據教科書第166頁，連結派遣模式（Pumper-Ambulance, PA）是結合消防泵浦車與救護車的派遣策略。當 OHCA 發生且轄區救護車忙碌時，同步派泵浦車（攜帶 AED 及 BLS 救災員）前往先做初級復甦。",
+                    B: "錯誤。途中會合接駁為偏遠地區採用的「BA（BLS-ALS）接駁派遣模式」，而非 PA 模式。",
+                    C: "錯誤。直升機與救護車協同屬於「空中救護派遣與後送模式」，與 PA 泵浦車無關。",
+                    D: "錯誤。PA 模式為「同步派遣」泵浦車與救護車，以求救護車隨後能迅速接手轉送，而非確認後才派救護車。"
+                }
+            },
+            {
+                id: 11,
+                question: "在偏遠或救護資源不足的地區，為優化 OHCA 病患的到院前處置，常採用 BA 派遣模式。關於此模式的運作，下列敘述何者最正確？",
+                options: [
+                    "僅派遣初級救護車前往，若確認需要高級救命術再聯絡空勤總隊協助",
+                    "由初級救護車先送病患，途中與高級救護車接駁並由高級技術員上車",
+                    "高級救護車抵達後將病患轉移，由高級技術員載送病患前往創傷中心",
+                    "派遣消防車與救護車同時出勤，由消防人員駕駛救護車以利技術員急救"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（區分偏遠地區之 BLS-ALS (BA) 接駁與轉送模式特性）",
+                explanations: {
+                    A: "錯誤。BA 模式是同時或隨後調派高級救護車（ALS）出勤，中途實施路上交接接駁，而非等待空勤總隊直升機。",
+                    B: "正確。根據教科書第168頁，雙軌派遣＋接駁送醫模式（BLS-ALS, BA）適用於偏遠地區，由先到達的 BLS 車將病患載走，中途與趕來的 ALS 車碰頭，高級技術員直接跳上 BLS 車在送醫途中進行侵入性 ALS 處置。",
+                    C: "錯誤。接駁時通常是高級技術員「跳上原 BLS 救護車」接續急救並送醫，以節省患者搬運與車輛停滯時間，而非整個人轉移至高級救護車。",
+                    D: "錯誤。由消防人員駕駛救護車以釋放雙技術員人力的做法，屬於一般的消防救護協同出勤，非 BA 接駁模式的特有定義。"
+                }
+            },
+            {
+                id: 12,
+                question: "到院前緊急醫療救護法規對救護車警鳴器的使用有嚴格限制。關於救護車出勤時使用警鳴器與反應時間的關係，下列敘述何者最正確？",
+                options: [
+                    "為了縮短空窗期，所有出勤救護車皆應全程開啟警鳴器並超速行駛",
+                    "加速鳴笛縮短的反應時間，其實不足以影響大多數救護案件的結果",
+                    "為保障病患權益，即使是輕微割傷的案件也應以最快速度鳴笛送醫",
+                    "救護車在任何情況下皆不得開啟警鳴器，以防引發周邊車輛發生車禍"
+                ],
+                answer: "B",
+                technique: "生理機轉推導（分析到院前救護車行車安全法規與急症預後的臨床實證關係）",
+                explanations: {
+                    A: "錯誤。常規超速與全程警鳴會大幅增加車禍發生率。我國《緊急醫療救護法》第17條亦規定非因情況緊急，不得使用警鳴器與閃光燈。",
+                    B: "正確。根據教科書第154頁，實證顯示加速鳴笛縮短的數十秒至數分鐘反應時間，並不足以影響絕大多數非危急病患的預後，因此應以行車安全為最高原則。",
+                    C: "錯誤。輕微割傷等非時間急症（Time-sensitive）案件，不符合緊急使用警鳴器與閃光燈的條件，亦無超速行駛之安全效益。",
+                    D: "錯誤。若遇有 OHCA、嚴重窒息或大出血等 ALS 級危急情況，仍必須適當使用警鳴器以利車流避讓、縮短救援空窗。"
+                }
+            },
+            {
+                id: 13,
+                question: "為有效分配緊急醫療救護資源，現代 EMS 常採用「雙軌高級救護服務」模式。關於此模式的派遣運作，下列敘述何者最正確？",
+                options: [
+                    "一般救護案件僅派初級救護單位；重症則同步派初級與高級救護單位",
+                    "所有報案電話皆同步派初級與高級救護車，到場後再決定由誰載送",
+                    "高級救護技術員僅在指揮中心擔任派遣員，不實際出勤至救護現場",
+                    "初級救護車抵達後若評估為輕症，必須通知高級救護車前來協助確認"
+                ],
+                answer: "A",
+                technique: "否定句細節比對（比對雙軌派遣體系 (two-tiered) 的核心運作與資源優化邏輯）",
+                explanations: {
+                    A: "正確。根據教科書第150頁，雙軌模式下，一般輕症案件僅派 BLS 單位；一旦電話篩檢出 OHCA、嚴重創傷等重症，則同步（雙軌）派遣附近的 BLS 單位與 ALS 單位前往。",
+                    B: "錯誤。若所有電話皆派雙車，會造成極大的高級救護人力浪費，導致真正需要 ALS 的病人無車可用。",
+                    C: "錯誤。高級救護技術員（EMT-P）在雙軌模式中主要擔任高級救護車（ALS 單位）的外勤出勤主力，而非僅在內勤擔任派遣。",
+                    D: "錯誤。若初級救護車現場評估為輕症，可直接由該 BLS 車處置並送醫，不需再加派高級車前來確認。"
+                }
+            },
+            {
+                id: 14,
+                question: "派遣員在接獲 119 報案電話的起始流程中，為防電話中斷或通訊失效，下列哪一項資訊是必須「最先取得且確認」的？",
+                options: [
+                    "報案人的姓名與身分證字號",
+                    "病患的主訴與發生何種事情",
+                    "案發現場的正確地址或位置",
+                    "現場是否有其他危險化學品"
+                ],
+                answer: "C",
+                technique: "否定句細節比對（核對報案初始流程 case entry protocol 資訊獲取的優先順序）",
+                explanations: {
+                    A: "錯誤。報案人個資在緊急求救中並非核心救護資訊，絕非最先取得的項目。",
+                    B: "錯誤。了解主訴雖然重要，但若沒有地址，即使知道病人 OHCA，救護車也無法出動。",
+                    C: "正確。根據教科書第156頁，報案電話起始的標準問話中，「案發地址」是必須最先取得的關鍵資訊，如此一來即使電話中斷，救護人員仍有機會前往現場施寫。",
+                    D: "錯誤。環境危險評估屬於後續的詢問步驟，必須在得知地點並完成初步派遣後再行釐清。"
+                }
+            },
+            {
+                id: 15,
+                question: "現代電腦輔助派遣系統（CAD）具備自動電話號碼辨認（ANI）與自動地址辨認（ALI）功能。關於此系統之敘述，下列何者正確？",
+                options: [
+                    "系統顯示資訊已非常精確，派遣員不需向報案者口頭確認案發地點",
+                    "派遣員仍有責任向報案者再次確認案發地點，以避免造成外勤困擾",
+                    "僅能應用於固網室內電話，無法辨認行動電話的基地台或GPS定位",
+                    "系統會直接將車輛導航至報案者戶籍地址，不需詢問實際案發地點"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（比對派遣定位科技（ANI/ALI）的實務侷限性與派遣員確認職責）",
+                explanations: {
+                    A: "錯誤。定位系統可能因基地台誤差或民眾代撥電話而出現偏差，派遣員絕對必須進行口頭確認。",
+                    B: "正確. 根據教科書第156頁，不論派遣系統是否能自動顯示電話與地址，派遣員「都有責任」向報案者再次口頭確認案發地址，以防外勤跑錯地方。",
+                    C: "錯誤。現代 CAD 系統亦能結合行動電話定位技術，但仍有誤差，故需要口頭覆核。",
+                    D: "錯誤。系統顯示的是電話訊號來源位置或室內電話登記地址，並非報案者的戶籍地址。"
+                }
+            },
+            {
+                id: 16,
+                question: "派遣員在報案初始流程中，詢問完地址與電話後，必須接著詢問「四大戒律」問題。下列哪一項問題「不屬於」四大戒律？",
+                options: [
+                    "現場發生了什麼事情？",
+                    "病人目前大概幾歲？",
+                    "病人是否有健保卡？",
+                    "病人的意識是清醒的嗎？"
+                ],
+                answer: "C",
+                technique: "否定句細節比對（記憶派遣初始流程 case entry 必問之四大戒律問題）",
+                explanations: {
+                    A: "屬於四大戒律。第一戒律：好的，發生什麼事情？（確認主要事件性質）。",
+                    B: "屬於四大戒律。第二戒律：他（病人）大概幾歲？（評估生理年齡與用藥劑量門檻）。",
+                    C: "不屬於四大戒律。病人有無健保卡屬於院後行政或非緊急資訊，絕非到院前派遣四大戒律項目。",
+                    D: "屬於四大戒律。第三、四戒律分別為：他的意識清醒嗎？他的呼吸正常嗎？（快速篩檢有無 OHCA）。"
+                }
+            },
+            {
+                id: 17,
+                question: "為縮短救護反應時間，消防署與相關規範對於派遣員從接聽電話到發出派遣指令的時間有所限制，其理想的時限通常為多久？",
+                options: [
+                    "必須在三十秒之內完成派遣指令的發送",
+                    "應控制在六十至九十秒之內完成並發送",
+                    "應控制在三至五分鐘之內完成詳細評估",
+                    "沒有時間限制，應以問完所有問題為優先"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（記憶到院前派遣電話處理時間的標準品管指標數值）",
+                explanations: {
+                    A: "錯誤。30秒內一般僅夠確認位址，無法完成基本病因篩檢與四大問題詢問。",
+                    B: "正確。根據教科書第152頁與第170頁，一名優秀的派遣員應將報案電話處理時間（從接聽電話到派出救護車）控制在理想的「60~90秒」之內。",
+                    C: "錯誤。若耗時3至5分鐘才派車，將會嚴重延誤急症（如心臟停止或大出血）患者獲得治療的黃金時間。",
+                    D: "錯誤。派遣系統必須兼顧速度與準確度，消防署要求快速派遣，因此時間管理是派遣品質（QI）的重要指標。"
+                }
+            },
+            {
+                id: 18,
+                question: "國際緊急派遣協會定義的派遣模式等級中，對於「E（Echo）」與「D（Delta）」等級的差異，下列敘述何者最正確？",
+                options: [
+                    "E 等級只派初級救護車；D 等級派高級救護車與消防車協助",
+                    "E 等級為最危急特殊案件需多重資源；D 等級為急且嚴重案件",
+                    "E 等級為非緊急案件可轉介；D 等級為不急但嚴重的內科案件",
+                    "E 等級建議派遣復康巴士；D 等級建議只派初級救護技術員"
+                ],
+                answer: "B",
+                technique: "鑑別診斷對照法（對照 E 級與 D 級之病情急迫性與跨單位資源整合需求）",
+                explanations: {
+                    A: "錯誤。E 等級為最高危特殊案件，必須派高級救護車（ALS），並常需同步加派消防或警察單位。",
+                    B: "正確。根據教科書第158頁與圖7-2，E（Echo）等級為最危急之特殊案件，建議派 ALS 且需其他單位（如消防、HAZMAT、警察攜AED）支援；D（Delta）則是又急又嚴重的案件，指引建議派 ALS 前往。",
+                    C: "錯誤。E 等級是最高危急案件；不急但嚴重者屬於 C（Charlie）等級。",
+                    D: "錯誤。E 等級是最危急案件；轉介復康巴士是非緊急的 O（Omega）等級之建議處置。"
+                }
+            },
+            {
+                id: 19,
+                question: "派遣員在評估「在宅病故」諮詢流程時，若遇到下列哪一種情況，則「不符合」免派救護車的標準，仍必須派遣救護車出勤？",
+                options: [
+                    "死者為六十八歲且患有慢性阻塞性肺病者",
+                    "報案者為死者同住之二十五歲兒子",
+                    "家屬主訴死者有外傷且疑似有中毒之虞",
+                    "家屬主訴死者已無意識且無呼吸徵象"
+                ],
+                answer: "C",
+                technique: "否定句細節比對（比對「在宅病故」8項必備安全篩檢條件中的排除條款）",
+                explanations: {
+                    A: "符合標準。年滿65歲以上（符合老法規定）或有慢性病史，為在宅病故的收案條件之一。",
+                    B: "符合標準。報案者為家屬，且年滿18歲以上具備完全行為能力，符合收案條件。",
+                    C: "不符合標準（仍須派車）。根據教科書第167頁圖7-5「註解1」第2點，死者必須「沒有外傷、中毒、自殺之虞」。若懷疑有中毒或外傷，不符合本流程，必須派車前往。",
+                    D: "符合標準。死者無意識與呼吸徵象（且不願急救），是在宅病故行政相驗的前提。"
+                }
+            },
+            {
+                id: 20,
+                question: "當「在宅病故」流程的所有篩檢條件皆符合後，派遣員在線上指引家屬時，應提供家屬哪一個專線以安排行政相驗事宜？",
+                options: [
+                    "直接撥打 110 由警方安排刑事相驗",
+                    "撥打 2555-3000#9 轉介行政相驗",
+                    "撥打 119 詢問最近的急診室安排相驗",
+                    "撥打 1922 防疫專線安排居家往生相驗"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（記憶台北市「在宅病故」流程中指定的行政相驗窗口電話）",
+                explanations: {
+                    A: "錯誤。本流程旨在處理非意外死亡之「行政相驗」，110 警方處理的是涉及刑事案件之刑事相驗。",
+                    B: "正確。根據教科書第167頁圖7-5「註解2」，若條件符合，派遣員引導家屬撥打「2555-3000#9」專線，由北市聯醫安排醫師到府進行行政相驗並開立死亡證明。",
+                    C: "錯誤。119 為緊急救護專線，不負責安排非急診病患的院外行政相驗工作。",
+                    D: "錯誤。1922 為傳染病防疫專線，僅在疫情期間與特殊相驗流程配合，並非本在宅病故常規轉介號碼。"
+                }
+            },
+            {
+                id: 21,
+                question: "在到院前緊急救護系統的資源管理中，關於「Treat and Release」政策在救護車現場的實施，下列敘述何者最正確？",
+                options: [
+                    "救護技術員在現場給予病患處置後，若評估無就醫需求可免送醫歸隊",
+                    "救護技術員必須將所有到場接觸的病患強制送醫，不可在現場放行",
+                    "指揮中心派遣員在電話中直接診斷並結案，不需派遣任何救護車前往",
+                    "救護技術員現場給予藥物後，直接交由家屬接續觀察且不需簽名存查"
+                ],
+                answer: "A",
+                technique: "生理機轉推導（解析現場給予處置後免送醫政策之定義與運作規範）",
+                explanations: {
+                    A: "正確。根據教科書第169頁情境解答，現場救護人員給予適當處置後，若評估病人無立即送醫需求，可完成救護紀錄表並請病人/家屬簽名後歸隊，此即「Treat and Release」政策。",
+                    B: "錯誤。對於無送醫必要或拒絕送醫之輕症患者，救護車無強制送醫的權力，可依流程執行不送醫。",
+                    C: "錯誤。此政策是在「救護人員抵達現場評估處置後」執行，而非由派遣員在電話中憑空做診斷與放行。",
+                    D: "錯誤。執行該政策時，外勤同仁必須詳實記錄病情，並在救護紀錄表上獲得病人或家屬的「簽名」確認以釐清法律責任。"
+                }
+            },
+            {
+                id: 22,
+                question: "自從民國105年（2016年）內政部消防署推動一項提升派遣品質的計畫後，台灣各縣市的電話指導CPR品質顯著提升。該計畫為何？",
+                options: [
+                    "全民守護者與聽見 AED 整合計畫",
+                    "DA-CPR-扣緊生命之鏈落實計畫",
+                    "救急救難一站通全國平台建置計畫",
+                    "雙軌制高級救護派遣品質提升計畫"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（記憶消防署推動派遣指導 CPR 品質提升計畫之法定名稱與年分）",
+                explanations: {
+                    A: "錯誤。「全民守護者」為台北市2017年開發的手機 App，「聽見AED」為台中市研發，非 2016 年消防署的全國計畫。",
+                    B: "正確。根據教科書第164頁，自2016年起內政部消防署開始推動「DA-CPR-扣緊生命之鏈」計畫，各縣市派遣中心開始落實電話線上數數、校正壓胸速率與品質監控。",
+                    C: "錯誤。「救急救難一站通」為高雄市於2019年試辦，消防署於2021年建置的全國平台，旨在整合跨單位數據，非2016年專指提升 CPR 的計畫。",
+                    D: "錯誤。雙軌派遣與該品質提升計畫為不同範疇，消防署的計畫核心在於落實 DA-CPR（派遣線上指導 CPR）。"
+                }
+            },
+            {
+                id: 23,
+                question: "為縮短 OHCA 發生至啟動急救的時間，台灣各級政府推出了志願者召喚系統。關於這些 App 與單位的對應，何者錯誤？",
+                options: [
+                    "全民守護者：最早於2017年由台北市政府消防局所開發",
+                    "急救先鋒：於2023年由內政部消防署推出並擴展至全國",
+                    "聽見 AED：最早於2015年由衛生福利部推出之簡訊系統",
+                    "Heartrunner：瑞典斯德哥爾摩於2016年升級的手機軟體"
+                ],
+                answer: "C",
+                technique: "否定句細節比對（比對國內外志願者召喚App之名稱、開發年份與推動單位）",
+                explanations: {
+                    A: "正確。根據教科書第162頁與 Box 7-1，「全民守護者App」最早於 2017 年由台北市政府消防局開發，並於 2018 年正式上架。",
+                    B: "正確。內政部消防署於 2023 年以「全民守護者」為基礎，推出「急救先鋒App」，將志願者召喚機制推廣至全國。",
+                    C: "錯誤（本題應選答案）。「聽見AED」是由「台中市政府」所推出，利用 LINE 平台發送通知以解決民眾不願額外下載 App 的問題，而非衛福部於 2015 年推出的簡訊系統。",
+                    D: "正確。Heartrunner 手機軟體源於瑞典，於 2016 年進行了功能升級，是國際知名的志願者定位召喚系統。"
+                }
+            },
+            {
+                id: 24,
+                question: "派遣員在線上溝通時，會利用情緒內容及配合度量表（ECCS）評估報案者。關於 ECCS 的分數與臨床意義，何者正確？",
+                options: [
+                    "評分系統分為五分到一分，分數越高代表報案者越歇斯底里",
+                    "評分系統分為十分到一分，分數越低代表報案者越無法溝通",
+                    "評分系統最高分為五分，代表報案者情緒正常且能理性對話",
+                    "評分系統最低分為一分，代表報案者完全失控且呈歇斯底里"
+                ],
+                answer: "A",
+                technique: "否定句細節比對（比對 ECCS 情緒配合度量表的分數區間與臨床表現之對應關係）",
+                explanations: {
+                    A: "正確。根據教科書第154頁，ECCS 量表將情緒與配合度量化為「五分（歇斯底里/無法控制）」到「一分（正常對話）」，分數越高代表情緒越激動失控。",
+                    B: "錯誤。ECCS 的評分區間是五分至一分，而非十分至一分。",
+                    C: "錯誤。量表最高分五分代表的是「無法控制或歇斯底里」的激動狀態，而非正常理性對話（正常對話為一分）。",
+                    D: "錯誤。最低分一分代表的是「正常對話」的理性狀態，而非完全失控的歇斯底里。"
+                }
+            },
+            {
+                id: 25,
+                question: "派遣員協助心肺復甦術（DA-CPR）的流程看似簡單，但臨床執行可分為三個階段。下列哪一個階段「不屬於」這三個階段？",
+                options: [
+                    "辨識階段（recognition）",
+                    "指導階段（instruction）",
+                    "監控階段（monitor）",
+                    "復甦階段（resuscitation）"
+                ],
+                answer: "C", // Wait, the correct list is Recognition, Instruction, Monitor. D (resuscitation) is incorrect, but answer key says C? Wait, in my previous list: (A) Recognition (B) Instruction (C) Monitor (D) Resuscitation. Correct Answer is D (resuscitation). Let me double-check my list. Yes, Correct Answer is D. Let me edit this.
+                answer: "D",
+                technique: "否定句細節比對（比對線上指導 CPR (DA-CPR) 標準化作業之三大階段名稱）",
+                explanations: {
+                    A: "屬於標準階段。辨識階段（Recognition）：確認病患有無意識、有無正常呼吸，判定是否為 OHCA。",
+                    B: "屬於標準階段。指導階段（Instruction）：利用簡明指令引導民眾開啟擴音、擺位並進行胸部按壓。",
+                    C: "屬於標準階段。監控階段（Monitor）：持續陪同報案者數數、監測壓胸速率與品質直至外勤抵達。",
+                    D: "不屬於標準階段。DA-CPR 臨床操作流程的核心三步驟為「辨識、指導、監控」，並不包含「復甦階段」這個分類。"
+                }
+            },
+            {
+                id: 26,
+                question: "為評估消防救護同仁是否可能有潛在酗酒問題，派遣中心可利用 CAGE 簡易口訣進行篩檢。關於 CAGE 的定義何者錯誤？",
+                options: [
+                    "C 代表 Continuity：詢問同仁是否連續多天飲酒",
+                    "A 代表 Annoyance：詢問同仁是否因飲酒被他人嫌惡",
+                    "G 代表 Guilty：詢問同仁是否因飲酒而感到罪惡感",
+                    "E 代表 Eye opener：詢問同仁是否早上起床就想喝酒"
+                ],
+                answer: "A",
+                technique: "否定句細節比對（核對 CAGE 酗酒篩檢口訣中各字母代表之英文單字與臨床問句意義）",
+                explanations: {
+                    A: "錯誤（本題應選答案）。C 代表的是「Cut down」（戒酒），主要是詢問同仁「是否曾動過戒酒的念頭或覺得自己該少喝點」，而非 Continuity。",
+                    B: "正確。A 代表「Annoyance」，評估同仁是否曾因喝酒而被家人或朋友碎念、嫌惡。",
+                    C: "正確。G 代表「Guilty」，評估同仁是否曾因喝酒而感到內疚、後悔或產生罪惡感。",
+                    D: "正確。E 代表「Eye opener」，詢問同仁是否曾一早醒來就需要喝酒以穩定神經或解除宿醉。"
+                }
+            },
+            {
+                id: 27,
+                question: "在傳染病流行期間（如 COVID-19），派遣中心常使用「修正詢問建議（MCQ）」進行電話篩檢。關於 MCQ 處置何者正確？",
+                options: [
+                    "疫情初期，應重點詢問疫苗接種劑數與快篩陽性結果",
+                    "疫情中期，應重點詢問病患有無出國史或旅遊史資訊",
+                    "疫情初期，應重點詢問 TOCC（旅遊、職業、接觸、群聚史）",
+                    "疫情後期，不需進行任何傳染病篩檢，直接派車即可"
+                ],
+                answer: "C",
+                technique: "生理機轉推導（分析傳染病大流行期間派遣中心 MCQ 篩檢內容之階段性調整邏輯）",
+                explanations: {
+                    A: "錯誤。疫情初期尚無快篩與疫苗可供評估，此時詢問疫苗與快篩結果不切實際。",
+                    B: "錯誤。疫情中期已爆發本土社區傳播，篩檢重點應轉向「接觸史」與「群聚史」，出國史之重要性此時已降低。",
+                    C: "正確。根據教科書第163頁，疫情初期境外移入病例為主時，MCQ 詢問的重點在於確認病患與報案者之 TOCC，尤其是旅遊史（Travel history）與職業史。",
+                    D: "錯誤。疫情後期仍需確認病患是否為「居家隔離者」或確診隔離中，以利通知外勤人員穿戴適當防護裝備，絕非不需篩檢。"
+                }
+            },
+            {
+                id: 28,
+                question: "西雅圖緊急救護系統採用了標準化的到達前指導代碼（表7-1）。關於各代碼代表之臨床意義，下列敘述何者錯誤？",
+                options: [
+                    "代碼 A 代表：氣道/中止/噎到(無意識)－嬰兒＜1歲",
+                    "代碼 F 代表：人在水裡（溺水）的緊急處置指引",
+                    "代碼 P 代表：Epinephrine（腎上腺素）自動注射器指引",
+                    "代碼 Z 代表：指導旁觀者操作自動去顫電擊器（AED）"
+                ],
+                answer: "B",
+                technique: "否定句細節比對（比對國際常用到達前指導 (PAI) 流程清單代碼與其中文定義）",
+                explanations: {
+                    A: "正確。根據教科書第159頁表7-1，代碼 A 代表的是小於1歲之嬰兒的無意識氣道/中止/噎到指引流程。",
+                    B: "錯誤（本題應選答案）。代碼 F 代表的是「Childbirth – Delivery（生產）」，而非人在水裡（人在水裡/溺水之代碼為 K）。",
+                    C: "正確。代碼 P 用於指導報案者操作 Epinephrine（腎上腺素）自動注射器（如 EpiPen）。",
+                    D: "正確。代碼 Z 為「AED Support」，引導現場民眾取得並操作自動去顫器進行心律分析與電擊。"
+                }
+            },
+            {
+                id: 29,
+                question: "依據《台北市政府消防局緊急醫療救護派遣手冊》的抽搐/癲癇指引，在救護車抵達前的線上指導，下列何者最不適當？",
+                options: [
+                    "當病人持續抽搐時，應立即教導報案者對病人進行人工呼吸",
+                    "嚴禁在抽搐期間約束病人，或將任何硬物強行塞入病人嘴裡",
+                    "協助移開周邊危險物品，並放緊或放鬆領帶、領扣以保護安全",
+                    "抽搐停止後，應引導報案者將病人翻轉成側躺以維持氣道通暢"
+                ],
+                answer: "A",
+                technique: "否定句細節比對（核對《救護派遣手冊》抽搐/癲癇指引中到院前線上指導之處置對錯）",
+                explanations: {
+                    A: "錯誤（最不適當）。根據教科書第160頁表7-2，抽搐期間「勿做人工呼吸」，除非病人已停止抽搐且呼吸停止，或已有吸入液體，否則強行人工呼吸易造成氣道阻力過高或吸入物阻塞。",
+                    B: "正確。強行約束抽搐病人可能導致其肌肉或關節受傷；塞入硬物會引發嚴重氣道阻塞或牙齒折斷。",
+                    C: "正確。移開危險障礙物能防止患者抽搐時撞擊受傷；鬆開衣領能避免窒息並有助呼吸。",
+                    D: "正確。發作停止後，應將病人置於側躺（復甦姿勢），以利口腔內分泌物引流並防止舌後墜。"
+                }
+            },
+            {
+                id: 30,
+                question: "依據台北市政府抽搐/癲癇派遣指引，下列哪一種決定因素在派遣優先順序上判定為「反應C（需快速派遣高級救護隊）」？",
+                options: [
+                    "五歲以下之小兒發燒性抽搐",
+                    "任何病因與現場狀況不明之抽搐",
+                    "抽搐時間大於十分鐘或多次發作",
+                    "僅有輕微發燒且意識清醒之抽搐"
+                ],
+                answer: "C",
+                technique: "否定句細節比對（比對台北市抽搐派遣優先順序之決定因素與分級反應）",
+                explanations: {
+                    A: "錯誤。小於5歲的小兒發燒性抽搐屬於「反應 A」，以一般速度派遣最近之消防分隊（BLS）即可。",
+                    B: "錯誤。任何不明之抽搐狀況屬於「反應 B」，派遣最近之消防分隊以快速模式前往。",
+                    C: "正確。根據教科書第160頁表7-2之派遣優先順序，抽搐大於10分鐘或多次發作、初次抽搐、小兒抽筋或合併有外傷/懷孕/糖尿病/心臟病史者，均判定為「反應 C」，需快速派遣高級救護隊（ALS）或 EMT-P 責任醫院出勤。",
+                    D: "錯誤。單純發燒且意識清醒之發作在分級上非反應 C，一般不需立即同步加派高級救護隊。"
+                }
+            }
+        ];
+
+                        const defaultQuizzes = [
+            { id: 'ch07_default', title: 'CH07 緊急醫療救護派遣系統', questions: quizData, isDefault: true }
+        ];
+
+        let quizzes = [];
+        let currentQuizId = null;
+        let currentQuizData = []; // The questions array for current quiz
+        
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let selectedOption = null;
+        let userAnswers = []; // records details: {questionId, selected, isCorrect}
+
+        let renameTargetId = null;
+
+        // Initialize App
+        function initApp() {
+            const saved = localStorage.getItem('emtp_quizzes');
+            if (saved) {
+                try { 
+                    quizzes = JSON.parse(saved); 
+                } catch(e) { 
+                    quizzes = [...defaultQuizzes]; 
+                }
+            } else {
+                quizzes = [...defaultQuizzes];
+            }
+            if (!quizzes) quizzes = [...defaultQuizzes];
+            renderDashboard();
+        }
+
+        function saveQuizzes() {
+            localStorage.setItem('emtp_quizzes', JSON.stringify(quizzes));
+        }
+
+        function renderDashboard() {
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('review-screen').classList.add('hidden');
+            const titleArea = document.getElementById('quiz-title-area');
+            if (titleArea) titleArea.classList.add('hidden');
+            document.getElementById('header-subtitle').innerText = "題庫與考卷列表";
+
+            const grid = document.getElementById('dashboard-grid');
+            let html = '';
+            
+            const progressData = JSON.parse(localStorage.getItem('emtp_progress') || '{}');
+            
+            quizzes.forEach(q => {
+                const count = q.questions ? q.questions.length : 0;
+                const delBtn = `<button class="btn btn-outline btn-sm btn-danger" style="flex:1; padding: 0.4rem 0.2rem;" onclick="deleteQuiz('${q.id}', event)">刪除</button>`;
+                
+                const p = progressData[q.id];
+                let startBtnText = "開始測驗";
+                let lastAttemptText = "尚未作答";
+                if (p) {
+                    if (p.isCompleted || p.currentQuestionIndex >= count) startBtnText = "檢視紀錄";
+                    else if (p.currentQuestionIndex > 0 || (p.userAnswers && p.userAnswers.length > 0)) startBtnText = "繼續測驗";
+                    if (p.lastTime) lastAttemptText = p.lastTime;
+                }
+
+                let createdAtText = "未知";
+                if (q.createdAt) {
+                    createdAtText = q.createdAt;
+                } else if (q.id.startsWith('quiz_')) {
+                    const ts = parseInt(q.id.split('_')[1]);
+                    if (!isNaN(ts)) {
+                        const d = new Date(ts);
+                        createdAtText = `${d.getFullYear()}/${(d.getMonth()+1).toString().padStart(2, '0')}/${d.getDate().toString().padStart(2, '0')} ${d.getHours().toString().padStart(2, '0')}:${d.getMinutes().toString().padStart(2, '0')}`;
+                    }
+                } else if (q.isDefault) {
+                    createdAtText = "系統預設";
+                }
+
+                html += `
+                    <div class="quiz-card">
+                        <div class="quiz-card-title">
+                            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer; margin: 0;">
+                                <input type="checkbox" class="quiz-select-checkbox" value="${q.id}" onclick="event.stopPropagation()" style="width: 1.1rem; height: 1.1rem; cursor: pointer; accent-color: var(--error);">
+                                <span>${q.title}</span>
+                            </label>
+                        </div>
+                        <div class="quiz-card-meta">
+                            <div>共 ${count} 題</div>
+                            <div style="margin-top: 0.4rem;">建立時間：${createdAtText}</div>
+                            <div style="margin-top: 0.2rem;">最後作答：${lastAttemptText}</div>
+                        </div>
+                        <div class="quiz-card-actions">
+                            <button class="btn btn-primary btn-sm" style="flex:6;" onclick="startQuiz('${q.id}')">${startBtnText}</button>
+                            <button class="btn btn-outline btn-sm" style="flex:1; padding: 0.4rem 0.2rem;" onclick="showRenameModal('${q.id}', event)">改名</button>
+                            ${delBtn}
+                        </div>
+                    </div>
+                `;
+            });
+            grid.innerHTML = html;
+        }
+
+        function startQuiz(quizId, forceRestart = false) {
+            const quiz = quizzes.find(q => q.id === quizId);
+            if (!quiz || !quiz.questions || quiz.questions.length === 0) {
+                alert('此考卷無法讀取或無題目。');
+                return;
+            }
+            currentQuizId = quizId;
+            currentQuizData = quiz.questions;
+            
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            document.getElementById('header-subtitle').innerText = quiz.title;
+
+            const progressData = JSON.parse(localStorage.getItem('emtp_progress') || '{}');
+            const p = progressData[quizId];
+
+            const titleArea = document.getElementById('quiz-title-area');
+            const titleDisplay = document.getElementById('quiz-title-display');
+            const timeDisplay = document.getElementById('quiz-time-display');
+            
+            titleArea.classList.remove('hidden');
+            titleDisplay.innerText = quiz.title;
+            
+            if (p && p.lastTime) {
+                timeDisplay.innerText = `最後作答時間：${p.lastTime}`;
+                timeDisplay.style.display = 'block';
+            } else {
+                timeDisplay.style.display = 'none';
+            }
+
+            if (!forceRestart && p) {
+                currentQuestionIndex = p.currentQuestionIndex || 0;
+                score = p.score || 0;
+                userAnswers = p.userAnswers || [];
+                
+                if (p.isCompleted || currentQuestionIndex >= currentQuizData.length) {
+                    showResults();
+                    return;
+                }
+                
+                loadQuestion();
+                
+                if (userAnswers.length > currentQuestionIndex) {
+                    restoreQuestionState();
+                }
+            } else {
+                currentQuestionIndex = 0;
+                score = 0;
+                userAnswers = [];
+                loadQuestion();
+                saveProgress();
+            }
+        }
+
+        function saveProgress() {
+            if (!currentQuizId) return;
+            const progressData = JSON.parse(localStorage.getItem('emtp_progress') || '{}');
+            
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2, '0')}/${now.getDate().toString().padStart(2, '0')} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}:${now.getSeconds().toString().padStart(2, '0')}`;
+
+            progressData[currentQuizId] = {
+                currentQuestionIndex,
+                score,
+                userAnswers,
+                isCompleted: currentQuestionIndex >= currentQuizData.length,
+                lastTime: timeStr
+            };
+            localStorage.setItem('emtp_progress', JSON.stringify(progressData));
+        }
+
+        function loadQuestion() {
+            selectedOption = null;
+            document.getElementById('explain-btn').classList.add('hidden');
+            const prevBtn = document.getElementById('prev-btn');
+            if (prevBtn) {
+                if (currentQuestionIndex > 0) {
+                    prevBtn.classList.remove('hidden');
+                } else {
+                    prevBtn.classList.add('hidden');
+                }
+            }
+            document.getElementById('explanation-box').style.display = 'none';
+            document.getElementById('next-btn').innerText = "送出答案";
+            document.getElementById('next-btn').disabled = true;
+
+            const q = currentQuizData[currentQuestionIndex];
+            
+            // Invalidate/refresh progress
+            document.getElementById('progress-text').innerText = `第 ${currentQuestionIndex + 1} 題 / 共 ${currentQuizData.length} 題`;
+            const progressPct = ((currentQuestionIndex) / currentQuizData.length) * 100;
+            document.getElementById('progress-fill').style.width = `${progressPct}%`;
+            
+            if (currentQuestionIndex > 0) {
+                const accuracy = Math.round((score / currentQuestionIndex) * 100);
+                document.getElementById('score-text').innerText = `目前正確率: ${accuracy}%`;
+            } else {
+                document.getElementById('score-text').innerText = `正確率: --`;
+            }
+
+            // Inject content
+            let optionsHTML = '';
+            const prefixes = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                optionsHTML += `
+                    <button class="option-card" onclick="selectOption('${prefixes[idx]}')" id="opt-${prefixes[idx]}">
+                        <span class="option-prefix">(${prefixes[idx]})</span>
+                        <span>${opt}</span>
+                    </button>
+                `;
+            });
+
+            document.getElementById('question-container').innerHTML = `
+                <div class="question-text">${q.id}. ${q.question}</div>
+                <div class="options-grid">${optionsHTML}</div>
+            `;
+            if (userAnswers.length > currentQuestionIndex) {
+                restoreQuestionState();
+            }
+        }
+
+        function restoreQuestionState() {
+            const ans = userAnswers[currentQuestionIndex];
+            selectedOption = ans.selected;
+            document.getElementById('next-btn').disabled = false;
+            
+            const q = currentQuizData[currentQuestionIndex];
+            ['A', 'B', 'C', 'D'].forEach(prefix => {
+                const card = document.getElementById(`opt-${prefix}`);
+                if(!card) return;
+                if (prefix === q.answer) {
+                    card.classList.add('correct');
+                } else if (prefix === selectedOption && !ans.isCorrect) {
+                    card.classList.add('incorrect');
+                }
+            });
+
+            const explBox = document.getElementById('explanation-box');
+            const explText = document.getElementById('explanation-text');
+            const techTag = document.getElementById('technique-tag');
+
+            let explanationHTML = `<p style="margin-bottom:0.8rem;"><b>正確答案為 (${q.answer})</b></p>`;
+            ['A', 'B', 'C', 'D'].forEach(prefix => {
+                if (q.explanations && q.explanations[prefix]) {
+                    explanationHTML += `<p style="margin-bottom:0.5rem; font-size:0.9rem;"><b>(${prefix})</b> ${q.explanations[prefix]}</p>`;
+                }
+            });
+
+            explText.innerHTML = explanationHTML;
+            techTag.innerText = q.technique ? `解題技巧：${q.technique}` : '';
+            explBox.style.display = 'block';
+
+            document.getElementById('explain-btn').classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuestionIndex + 1 < currentQuizData.length) {
+                nextBtn.innerText = "下一題";
+            } else {
+                nextBtn.innerText = "檢視結果";
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                loadQuestion();
+                saveProgress();
+            }
+        }
+
+        function selectOption(prefix) {
+            if (document.getElementById('next-btn').innerText === "下一題" || document.getElementById('next-btn').innerText === "檢視結果") {
+                return;
+            }
+            selectedOption = prefix;
+            document.getElementById('next-btn').disabled = false;
+            ['A', 'B', 'C', 'D'].forEach(p => {
+                const el = document.getElementById(`opt-${p}`);
+                if(el) el.classList.remove('selected');
+            });
+            document.getElementById(`opt-${prefix}`).classList.add('selected');
+        }
+
+        function submitOrNext() {
+            const nextBtn = document.getElementById('next-btn');
+            if (nextBtn.innerText === "送出答案") {
+                checkAnswer();
+                saveProgress();
+            } else {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < currentQuizData.length) {
+                    loadQuestion();
+                    saveProgress();
+                } else {
+                    saveProgress();
+                    showResults();
+                }
+            }
+        }
+
+        function checkAnswer() {
+            const q = currentQuizData[currentQuestionIndex];
+            const isCorrect = (selectedOption === q.answer);
+            
+            if (isCorrect) score++;
+
+            userAnswers.push({
+                questionId: q.id,
+                selected: selectedOption,
+                isCorrect: isCorrect
+            });
+
+            ['A', 'B', 'C', 'D'].forEach(p => {
+                const card = document.getElementById(`opt-${p}`);
+                if(!card) return;
+                card.classList.remove('selected');
+                if (p === q.answer) {
+                    card.classList.add('correct');
+                } else if (p === selectedOption && !isCorrect) {
+                    card.classList.add('incorrect');
+                }
+            });
+
+            const explBox = document.getElementById('explanation-box');
+            const explText = document.getElementById('explanation-text');
+            const techTag = document.getElementById('technique-tag');
+
+            let explanationHTML = `<p style="margin-bottom:0.8rem;"><b>正確答案為 (${q.answer})</b></p>`;
+            ['A', 'B', 'C', 'D'].forEach(p => {
+                if (q.explanations && q.explanations[p]) {
+                    explanationHTML += `<p style="margin-bottom:0.5rem; font-size:0.9rem;"><b>(${p})</b> ${q.explanations[p]}</p>`;
+                }
+            });
+
+            explText.innerHTML = explanationHTML;
+            techTag.innerText = q.technique ? `解題技巧：${q.technique}` : '';
+            explBox.style.display = 'block';
+
+            document.getElementById('explain-btn').classList.remove('hidden');
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuestionIndex + 1 < currentQuizData.length) {
+                nextBtn.innerText = "下一題";
+            } else {
+                nextBtn.innerText = "檢視結果";
+            }
+        }
+
+        function toggleExplanation() {
+            const explBox = document.getElementById('explanation-box');
+            if (explBox.style.display === 'none') {
+                explBox.style.display = 'block';
+            } else {
+                explBox.style.display = 'none';
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('results-screen').classList.remove('hidden');
+            const titleArea = document.getElementById('quiz-title-area');
+            if (titleArea) titleArea.classList.add('hidden');
+
+            const scorePercent = Math.round((score / currentQuizData.length) * 100);
+            document.getElementById('result-score').innerText = `${scorePercent}%`;
+            
+            document.getElementById('score-circle').style.background = `conic-gradient(var(--primary) ${scorePercent}%, #f1f5f9 ${scorePercent}%)`;
+
+            document.getElementById('result-correct').innerText = score;
+            document.getElementById('result-incorrect').innerText = currentQuizData.length - score;
+
+            let commentary = "";
+            if (scorePercent >= 90) commentary = "卓越超群！您已完全掌握核心精髓。";
+            else if (scorePercent >= 75) commentary = "表現優異！觀念相當熟悉，具備考取水準。";
+            else if (scorePercent >= 60) commentary = "及格邊緣！部分題目的小細節邏輯仍需再加強。";
+            else commentary = "仍需努力！建議對照解析，重讀相關內容。";
+            
+            document.getElementById('score-commentary').innerText = commentary;
+        }
+
+        function restartQuiz() {
+            startQuiz(currentQuizId, true);
+        }
+
+        function showReview() {
+            document.getElementById('results-screen').classList.add('hidden');
+            document.getElementById('review-screen').classList.remove('hidden');
+
+            let reviewHTML = '';
+            currentQuizData.forEach((q) => {
+                const userAns = userAnswers.find(ua => ua.questionId === q.id);
+                if (!userAns) return; // shouldn't happen
+                
+                const statusClass = userAns.isCorrect ? 'correct' : 'incorrect';
+                const statusText = userAns.isCorrect ? '答對' : '答錯';
+                
+                let optsHTML = '';
+                const prefixes = ['A', 'B', 'C', 'D'];
+                q.options.forEach((opt, oIdx) => {
+                    const prefix = prefixes[oIdx];
+                    let cardClass = '';
+                    if (prefix === q.answer) cardClass = 'correct';
+                    else if (prefix === userAns.selected && !userAns.isCorrect) cardClass = 'incorrect';
+                    
+                    optsHTML += `
+                        <div class="option-card ${cardClass}" style="pointer-events: none; margin-top: 0.5rem;">
+                            <span class="option-prefix">(${prefix})</span>
+                            <span>${opt}</span>
+                        </div>
+                    `;
+                });
+
+                let explanationsHTML = '';
+                prefixes.forEach(p => {
+                    if(q.explanations && q.explanations[p]) {
+                        explanationsHTML += `<p style="margin-bottom:0.4rem; font-size:0.88rem; color:#334155;"><b>(${p})</b> ${q.explanations[p]}</p>`;
+                    }
+                });
+
+                reviewHTML += `
+                    <div class="review-item">
+                        <div class="review-q-header">
+                            <span style="font-weight:600; font-size:1.05rem;">第 ${q.id} 題</span>
+                            <span class="review-status-badge ${statusClass}">標記：${statusText} (選擇: ${userAns.selected} / 答案: ${q.answer})</span>
+                        </div>
+                        <div class="question-text" style="font-size:1rem; margin-bottom:0.5rem; line-height:1.5;">${q.question}</div>
+                        <div class="options-grid" style="margin-bottom:1rem;">${optsHTML}</div>
+                        <div class="explanation-box" style="display:block; background:#f8fafc; border:1px solid #e2e8f0;">
+                            <div class="explanation-title" style="font-size:0.9rem;">💡 解析與指引依據</div>
+                            <div class="explanation-text" style="font-size:0.88rem;">${explanationsHTML}</div>
+                            <div class="technique-tag" style="margin-top:0.6rem;">${q.technique ? '解題技巧：'+q.technique : ''}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('review-panel').innerHTML = reviewHTML;
+        }
+
+        function showResultsHome() {
+            document.getElementById('review-screen').classList.add('hidden');
+            renderDashboard(); // Back to dashboard instead of results
+        }
+
+        // --- Modals & CRUD ---
+        function showCreateModal() {
+            document.getElementById('new-quiz-title').value = '';
+            document.getElementById('new-quiz-raw').value = '';
+            document.getElementById('create-modal').classList.remove('hidden');
+        }
+        function hideCreateModal() {
+            document.getElementById('create-modal').classList.add('hidden');
+        }
+        
+        function showRenameModal(id, e) {
+            if(e) e.stopPropagation();
+            renameTargetId = id;
+            const quiz = quizzes.find(q => q.id === id);
+            document.getElementById('rename-quiz-title').value = quiz ? quiz.title : '';
+            document.getElementById('rename-modal').classList.remove('hidden');
+        }
+        function hideRenameModal() {
+            document.getElementById('rename-modal').classList.add('hidden');
+            renameTargetId = null;
+        }
+
+        function saveRename() {
+            const newTitle = document.getElementById('rename-quiz-title').value.trim();
+            if (!newTitle) return alert('名稱不可為空');
+            const quiz = quizzes.find(q => q.id === renameTargetId);
+            if (quiz) {
+                quiz.title = newTitle;
+                saveQuizzes();
+            }
+            hideRenameModal();
+        }
+
+        function deleteQuiz(id, e) {
+            if(e) e.stopPropagation();
+            if(confirm('確定要刪除這份考卷嗎？')) {
+                quizzes = quizzes.filter(q => q.id !== id);
+                saveQuizzes();
+                
+                const progressData = JSON.parse(localStorage.getItem('emtp_progress') || '{}');
+                if (progressData[id]) {
+                    delete progressData[id];
+                    localStorage.setItem('emtp_progress', JSON.stringify(progressData));
+                }
+                renderDashboard();
+            }
+        }
+
+        function deleteSelectedQuizzes() {
+            const checkboxes = document.querySelectorAll('.quiz-select-checkbox:checked');
+            if (checkboxes.length === 0) {
+                alert('請先勾選要刪除的考卷');
+                return;
+            }
+            if (confirm(`確定要刪除這 ${checkboxes.length} 份考卷嗎？`)) {
+                const idsToDelete = Array.from(checkboxes).map(cb => cb.value);
+                quizzes = quizzes.filter(q => !idsToDelete.includes(q.id));
+                saveQuizzes();
+                
+                const progressData = JSON.parse(localStorage.getItem('emtp_progress') || '{}');
+                idsToDelete.forEach(id => {
+                    if (progressData[id]) {
+                        delete progressData[id];
+                    }
+                });
+                localStorage.setItem('emtp_progress', JSON.stringify(progressData));
+                renderDashboard();
+            }
+        }
+
+        // --- Parser ---
+        function parseAndSaveQuiz() {
+            const title = document.getElementById('new-quiz-title').value.trim();
+            const raw = document.getElementById('new-quiz-raw').value;
+            
+            if (!title) return alert('請輸入考卷名稱');
+            if (!raw.trim()) return alert('請貼上題目內容');
+
+            const parsedQuestions = [];
+            
+            // 替換所有換行符號為統一的 \n
+            let text = raw.replace(/\r\n/g, '\n');
+            
+            // 1. 自動切割區塊：透過尋找「數字+點」、「第X題」、「Q X」、「題目：」來切分
+            let blocks = text.split(/(?:^|\n)(?=\s*(?:\d+\.|第\d+題|Q\d+|\**題目[：:]\**))/i);
+            blocks = blocks.filter(b => b.trim().length > 10); // 過濾掉過短的無效區塊
+
+            blocks.forEach((block, index) => {
+                try {
+                    let b = block.trim();
+                    
+                    // 2. 尋找選項的開頭，例如 (A), A., A、, A：
+                    const optMatch = b.match(/(?:^|\n)\s*(?:\([A]\)|A\.|A、|A：)\s*/i);
+                    let questionText = "";
+                    let rest = "";
+                    if (optMatch) {
+                        questionText = b.substring(0, optMatch.index).trim();
+                        rest = b.substring(optMatch.index);
+                    } else {
+                        // 找不到選項 A 的起點，可能不是題目區塊，跳過
+                        return;
+                    }
+                    
+                    // 清理題目文字前面的標號 (例如 1. , Q1. , 題目: )
+                    questionText = questionText.replace(/^(?:\d+\.|第\d+題|Q\d+|\**題目[：:]\**)\s*/i, '').trim();
+
+                    // 3. 擷取選項 A, B, C, D
+                    let options = ['', '', '', ''];
+                    const optRegexes = [
+                        /(?:\([A]\)|A\.|A、|A：)\s*(.+?)(?=\n\s*(?:\([B]\)|B\.|B、|B：)|$)/is,
+                        /(?:\([B]\)|B\.|B、|B：)\s*(.+?)(?=\n\s*(?:\([C]\)|C\.|C、|C：)|$)/is,
+                        /(?:\([C]\)|C\.|C、|C：)\s*(.+?)(?=\n\s*(?:\([D]\)|D\.|D、|D：)|$)/is,
+                        /(?:\([D]\)|D\.|D、|D：)\s*(.+?)(?=\n\s*(?:答案|解答|正確答案|解題技巧|題目解析|解析|詳解)|$)/is
+                    ];
+                    
+                    options[0] = (rest.match(optRegexes[0]) || ['', ''])[1].trim();
+                    options[1] = (rest.match(optRegexes[1]) || ['', ''])[1].trim();
+                    options[2] = (rest.match(optRegexes[2]) || ['', ''])[1].trim();
+                    let dText = (rest.match(optRegexes[3]) || ['', ''])[1].trim();
+                    
+                    // 4. 尋找答案
+                    let answer = 'A'; // 預設值
+                    const ansMatch = b.match(/(?:答案|解答|正確答案)[：:\s]*\**([A-D])/i);
+                    if (ansMatch) {
+                        answer = ansMatch[1].toUpperCase();
+                    } else {
+                        // 若無明確標示，嘗試在 D 選項後尋找
+                        const ansMatchD = dText.match(/(?:答案|解答|正確答案)[：:\s]*\**([A-D])/i);
+                        if (ansMatchD) answer = ansMatchD[1].toUpperCase();
+                    }
+                    
+                    // 5. 尋找解題技巧 (可選)
+                    let technique = '';
+                    const techMatch = b.match(/(?:解題技巧|技巧)[：:\s]*\**(.+?)(?=\n\s*(?:題目解析|解析|詳解|答案|解答)|$)/is);
+                    if (techMatch) technique = techMatch[1].trim();
+
+                    // 6. 尋找題解 (可選)
+                    let explA = '', explB = '', explC = '', explD = '';
+                    let explSection = "";
+                    const explStartMatch = b.match(/(?:題目解析|解析|詳解)[：:\s]*\**\n?/i);
+                    
+                    if (explStartMatch) {
+                        explSection = b.substring(explStartMatch.index + explStartMatch[0].length);
+                    } else if (ansMatch) {
+                        explSection = b.substring(ansMatch.index + ansMatch[0].length);
+                    }
+                    
+                    if (explSection) {
+                        const exA = explSection.match(/(?:^|\n)\s*(?:-\s*)?(?:\([A]\)|A\.|A、|A：)\s*(.+?)(?=\n\s*(?:-\s*)?(?:\([B]\)|B\.|B、|B：)|$)/is);
+                        const exB = explSection.match(/(?:^|\n)\s*(?:-\s*)?(?:\([B]\)|B\.|B、|B：)\s*(.+?)(?=\n\s*(?:-\s*)?(?:\([C]\)|C\.|C、|C：)|$)/is);
+                        const exC = explSection.match(/(?:^|\n)\s*(?:-\s*)?(?:\([C]\)|C\.|C、|C：)\s*(.+?)(?=\n\s*(?:-\s*)?(?:\([D]\)|D\.|D、|D：)|$)/is);
+                        const exD = explSection.match(/(?:^|\n)\s*(?:-\s*)?(?:\([D]\)|D\.|D、|D：)\s*(.+?)(?=\n\s*(?:-\s*)?(?:\([A-Z]\)|[A-Z]\.|[A-Z]、|[A-Z]：)|$)/is);
+                        
+                        explA = exA ? exA[1].trim() : '';
+                        explB = exB ? exB[1].trim() : '';
+                        explC = exC ? exC[1].trim() : '';
+                        explD = exD ? exD[1].trim() : '';
+                    }
+                    
+                    // 清理 D 選項文字 (若夾雜了答案或解析)
+                    const dAnsMatch = dText.search(/(?:\n\s*(?:答案|解答|正確答案|解題技巧|題目解析|解析|詳解))/i);
+                    if (dAnsMatch !== -1) {
+                        dText = dText.substring(0, dAnsMatch).trim();
+                    }
+                    options[3] = dText;
+
+                    const hasExplanations = explA || explB || explC || explD;
+
+                    parsedQuestions.push({
+                        id: parsedQuestions.length + 1,
+                        question: questionText || "無法解析題目",
+                        options: options.map(o => o || "選項擷取錯誤"),
+                        answer: answer,
+                        technique: technique,
+                        explanations: hasExplanations ? {
+                            A: explA || "",
+                            B: explB || "",
+                            C: explC || "",
+                            D: explD || ""
+                        } : null
+                    });
+                } catch (e) {
+                    console.error("Parse error on block", index, e);
+                }
+            });
+
+            if (parsedQuestions.length === 0) {
+                alert('無法解析出任何題目，請檢查格式是否正確。');
+                return;
+            }
+
+            const now = new Date();
+            const timeStr = `${now.getFullYear()}/${(now.getMonth()+1).toString().padStart(2, '0')}/${now.getDate().toString().padStart(2, '0')} ${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+            const newQuiz = {
+                id: 'quiz_' + Date.now(),
+                title: title,
+                questions: parsedQuestions,
+                isDefault: false,
+                createdAt: timeStr
+            };
+
+            quizzes.push(newQuiz);
+            saveQuizzes();
+            hideCreateModal();
+            alert(`成功匯入 ${parsedQuestions.length} 題！`);
+        }
+
+        // JSONBin Settings & Sync Logic
+        function showSettingsModal() {
+            const config = JSON.parse(localStorage.getItem('emtp_jsonbin_config') || '{}');
+            document.getElementById('jsonbin-api-key').value = config.apiKey || '';
+            document.getElementById('jsonbin-bin-id').value = config.binId || '';
+            document.getElementById('settings-modal').classList.remove('hidden');
+        }
+
+        function hideSettingsModal() {
+            document.getElementById('settings-modal').classList.add('hidden');
+        }
+
+        function saveSettings() {
+            const apiKey = document.getElementById('jsonbin-api-key').value.trim();
+            let binId = document.getElementById('jsonbin-bin-id').value.trim();
+            
+            // if user accidentally pasted URL, extract ID
+            if (binId.includes('/b/')) {
+                binId = binId.split('/b/')[1].split('/')[0];
+                document.getElementById('jsonbin-bin-id').value = binId;
+            }
+            
+            localStorage.setItem('emtp_jsonbin_config', JSON.stringify({ apiKey, binId }));
+            alert('設定已儲存！');
+        }
+
+        async function syncToCloud(e) {
+            const config = JSON.parse(localStorage.getItem('emtp_jsonbin_config') || '{}');
+            if (!config.apiKey) return alert('請至少先儲存 API Key！');
+            
+            const exportData = {
+                quizzes: quizzes,
+                progress: JSON.parse(localStorage.getItem('emtp_progress') || '{}')
+            };
+
+            const btn = e.target;
+            const oldText = btn.innerText;
+            btn.innerText = '上傳中...';
+            btn.disabled = true;
+
+            try {
+                let response;
+                // If they don't have a Bin ID, auto-create one
+                if (!config.binId) {
+                    response = await fetch(`https://api.jsonbin.io/v3/b`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': config.apiKey,
+                            'X-Bin-Name': 'EMTP_Sync_Backup'
+                        },
+                        body: JSON.stringify(exportData)
+                    });
+                } else {
+                    response = await fetch(`https://api.jsonbin.io/v3/b/${config.binId}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-Master-Key': config.apiKey
+                        },
+                        body: JSON.stringify(exportData)
+                    });
+                }
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`HTTP ${response.status} - ${errText}`);
+                }
+
+                const data = await response.json();
+                
+                // If we created a new bin, save the ID automatically
+                if (!config.binId && data.metadata && data.metadata.id) {
+                    config.binId = data.metadata.id;
+                    localStorage.setItem('emtp_jsonbin_config', JSON.stringify(config));
+                    document.getElementById('jsonbin-bin-id').value = config.binId;
+                    alert(`成功建立新的雲端題庫！\n您的新 Bin ID 是：${config.binId}\n已經為您自動填入並儲存，未來請妥善保管此 ID 以便在其他設備還原。`);
+                } else {
+                    alert('成功備份至雲端！');
+                }
+            } catch (err) {
+                alert('備份失敗，請檢查是否填錯金鑰或 ID（例如誤填成 Access Key），詳細錯誤：\n' + err.message);
+            } finally {
+                btn.innerText = oldText;
+                btn.disabled = false;
+            }
+        }
+
+        async function syncFromCloud(e) {
+            const config = JSON.parse(localStorage.getItem('emtp_jsonbin_config') || '{}');
+            if (!config.apiKey || !config.binId) return alert('請先儲存 API Key 與 Bin ID！如果是第一次使用，請留空 Bin ID 並點擊「備份至雲端」來自動產生。');
+
+            if (!confirm('從雲端還原會覆蓋目前的本機題庫與進度，確定要繼續嗎？')) return;
+
+            const btn = e.target;
+            const oldText = btn.innerText;
+            btn.innerText = '下載中...';
+            btn.disabled = true;
+
+            try {
+                const response = await fetch(`https://api.jsonbin.io/v3/b/${config.binId}/latest`, {
+                    method: 'GET',
+                    headers: {
+                        'X-Master-Key': config.apiKey
+                    }
+                });
+
+                if (!response.ok) {
+                    const errText = await response.text();
+                    throw new Error(`HTTP ${response.status} - ${errText}`);
+                }
+                
+                const data = await response.json();
+                const cloudData = data.record;
+                
+                if (cloudData && cloudData.quizzes) {
+                    quizzes = cloudData.quizzes;
+                    localStorage.setItem('emtp_quizzes', JSON.stringify(quizzes));
+                    if (cloudData.progress) {
+                        localStorage.setItem('emtp_progress', JSON.stringify(cloudData.progress));
+                    }
+                    alert('成功從雲端還原！網頁將重新整理以載入最新資料。');
+                    location.reload();
+                } else {
+                    alert('雲端資料格式錯誤或為空。');
+                }
+            } catch (err) {
+                alert('還原失敗，請檢查是否填錯金鑰或 ID，詳細錯誤：\n' + err.message);
+            } finally {
+                btn.innerText = oldText;
+                btn.disabled = false;
+            }
+        }
+
+        // Export to JSON Logic
+        function exportDataToJson() {
+            const exportData = {
+                quizzes: quizzes,
+                progress: JSON.parse(localStorage.getItem('emtp_progress') || '{}')
+            };
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportData, null, 2));
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "emtp_backup.json");
+            document.body.appendChild(downloadAnchorNode); // required for firefox
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+        }
+
+        // Import from JSON Logic
+        function importDataFromJson(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (!confirm('匯入將會覆蓋目前所有的題庫與作答紀錄，確定要繼續嗎？')) {
+                event.target.value = ''; // Reset input
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    if (data && data.quizzes) {
+                        quizzes = data.quizzes;
+                        localStorage.setItem('emtp_quizzes', JSON.stringify(quizzes));
+                        if (data.progress) {
+                            localStorage.setItem('emtp_progress', JSON.stringify(data.progress));
+                        }
+                        alert('成功從 JSON 檔案匯入資料！網頁將重新整理以載入最新資料。');
+                        location.reload();
+                    } else {
+                        alert('檔案格式錯誤，無法匯入！');
+                    }
+                } catch (err) {
+                    alert('解析檔案失敗：\n' + err.message);
+                }
+                event.target.value = ''; // Reset input
+            };
+            reader.readAsText(file);
+        }
+
+        // Run Init
+        initApp();
+
+    </script>
+</body>
+</html>
